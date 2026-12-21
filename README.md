@@ -53,6 +53,29 @@ pip install monai
 
 Please refer to [the installation guide](https://monai.readthedocs.io/en/latest/installation.html) for other installation options.
 
+## Quick Example
+
+After installing, you can check that MONAI works by building a 3D U-Net and running a random volume through it:
+
+```python
+import torch
+from monai.networks.nets import UNet
+
+# 3D U-Net: 1 input channel (e.g. a CT scan), 2 output channels (background / foreground)
+model = UNet(
+    spatial_dims=3,
+    in_channels=1,
+    out_channels=2,
+    channels=(16, 32, 64, 128),
+    strides=(2, 2, 2),
+    num_res_units=2,
+)
+
+x = torch.rand(1, 1, 96, 96, 96)  # (batch, channel, depth, height, width)
+y = model(x)
+print(y.shape)  # torch.Size([1, 2, 96, 96, 96])
+```
+
 ## Getting Started
 
 [MedNIST demo](https://colab.research.google.com/github/Project-MONAI/tutorials/blob/main/2d_classification/mednist_tutorial.ipynb) and [MONAI for PyTorch Users](https://colab.research.google.com/github/Project-MONAI/tutorials/blob/main/modules/developer_guide.ipynb) are available on Colab.
